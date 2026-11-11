@@ -110,3 +110,9 @@ The older `workflow.py time` entry remains a separate original-three-model devic
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for architectural attribution and dependency licences. Study-authored source remains copyright-retained without an additional software reuse licence. Dataset and dependency terms apply separately.
 
 Use the versioned Git tag and `CITATION.cff` when citing the code. A scholarly archive DOI has not been assigned.
+
+## Manuscript and software citations
+
+The `preferred-citation` entry in `CITATION.cff` records the current manuscript author order: Zhihao Huang, Xueru Zhang, Xiaodong Song, Congyang Chen and Haohan Ding. It identifies an unpublished manuscript.
+
+The top-level software citation retains the attribution recorded for frozen software release v1.2.0. This citation-metadata update (11 November 2026) changes neither the implementation nor the v1.2.0 tag.
