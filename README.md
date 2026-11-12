@@ -1,8 +1,8 @@
-# Compact hyperspectral segmentation of foreign materials on pork
+# Hyperspectral foreign-material segmentation
 
-Source code accompanying *Hyperspectral localisation of foreign materials on pork surfaces using a compact residual segmentation model*.
+Training, evaluation and analysis code for hyperspectral foreign-material segmentation on pork and lentil data.
 
-The workflow uses all 184 measured bands. A FIT-derived standardiser and frozen PCA16 projection feed a 40-channel residual network on a 20 × 16 patch grid. The comparison includes nine model configurations and tissue-specific error metrics for meat and fat.
+The workflow uses all 184 measured bands. A FIT-derived standardiser and frozen PCA16 projection feed a 40-channel residual network on a 20 × 16 patch grid. The pork workflow includes nine model configurations and tissue-specific error metrics for meat and fat.
 
 ## Installation and lightweight checks
 
@@ -34,10 +34,10 @@ The last command prints the timing schedule. Actual processing requires the expl
 - `src/models.py`: model definitions, frozen preprocessing, training loss and source-level pixel metrics.
 - `src/labels.py`: class-ID/RGB decoding. IDs 0–9 are foreground, IDs 10–12 are meat/fat/conveyor-belt background, and unknown labels remain ignored. ID0 is foreground.
 - `src/workflow.py`: single-run training, fixed-member evaluation and the preceding three-model timing entry point, retained for compatibility.
-- `src/file_timing.py`: the two-triplet file-to-mask timing protocol corresponding to the manuscript's six-model comparison.
+- `src/file_timing.py`: the six-model file-to-mask timing protocol, organised into two three-model blocks.
 - `configs/file_timing.example.json`: editable path/hash example, without experiment members or fitted values.
 
-Version 1.2.0 preserves the pork model, label, training and evaluation implementations from v1.0.0 and the six-model timing from v1.1.0. See [CHANGELOG.md](CHANGELOG.md) for the publication update.
+See [CHANGELOG.md](CHANGELOG.md) for the version history.
 
 ## Lentil replication and saved-logit spatial analysis
 
@@ -82,7 +82,7 @@ Use a new output directory outside the source checkout and compatible CUDA/BF16 
 
 ## Six-model file-to-mask timing
 
-The manuscript's current timing comprises two separate three-model execution blocks:
+The timing runner supports two separate three-model execution blocks:
 
 - **A:** `PCA16_T_SAME_WIDTH`, `PCA16_DS_RESIDUAL`, `B1_ALL_D1`.
 - **B:** `B0`, `B1`, `T`.
@@ -109,10 +109,4 @@ The older `workflow.py time` entry remains a separate original-three-model devic
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for architectural attribution and dependency licences. Study-authored source remains copyright-retained without an additional software reuse licence. Dataset and dependency terms apply separately.
 
-Use the versioned Git tag and `CITATION.cff` when citing the code. A scholarly archive DOI has not been assigned.
-
-## Manuscript and software citations
-
-The `preferred-citation` entry in `CITATION.cff` records the current manuscript author order: Zhihao Huang, Xueru Zhang, Xiaodong Song, Congyang Chen and Haohan Ding. It identifies an unpublished manuscript.
-
-The top-level software citation retains the attribution recorded for frozen software release v1.2.0. This citation-metadata update (11 November 2026) changes neither the implementation nor the v1.2.0 tag.
+Use the repository URL and a versioned Git tag or commit to identify the implementation used.
