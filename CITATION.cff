@@ -8,6 +8,8 @@ repository-code: "https://github.com/Redamancy39/pork-hsi-compact-segmentation"
 authors:
   - family-names: "Huang"
     given-names: "Zhihao"
+  - family-names: "Niu"
+    given-names: "Xiwen"
   - family-names: "Song"
     given-names: "Xiaodong"
   - family-names: "Zhang"
