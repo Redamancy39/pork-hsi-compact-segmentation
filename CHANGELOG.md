@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 — 2026-12-14
+
+- Add `supplementary_data_v1.2.1.zip`, containing all 89 SHA-256-indexed machine-readable CSV/JSON tables, manifests, timing records, spatial-analysis outputs, lentil replication tables, coordinate-overlap sensitivity records, figure provenance CSVs (`figure_provenance/`), and count-summarisation scripts (`FILE_INDEX.csv` verified).
+- Update `CITATION.cff` author list to match the final submitted manuscript author order.
+- Code under `src/`, `configs/`, `docs/` and `tests/` is unchanged from v1.2.0 (`commit 4b2439a65f5bee283593e0f53db734cc098c41c6`); no new model training, evaluation or hardware timing was performed.
+
 ## 1.2.0 — 2026-10-26
 
 - Add Cubert lentil calibration, FIT preprocessing, fixed-recipe training, locked-model full-frame evaluation and count summarisation with configurable paths.

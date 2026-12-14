@@ -1,8 +1,8 @@
-# Hyperspectral foreign-material segmentation
+# Compact hyperspectral segmentation of foreign materials on pork
 
-Training, evaluation and analysis code for hyperspectral foreign-material segmentation on pork and lentil data.
+Source code accompanying *Hyperspectral localisation of foreign materials on pork surfaces using a compact residual segmentation model*.
 
-The workflow uses all 184 measured bands. A FIT-derived standardiser and frozen PCA16 projection feed a 40-channel residual network on a 20 × 16 patch grid. The pork workflow includes nine model configurations and tissue-specific error metrics for meat and fat.
+The workflow uses all 184 measured bands. A FIT-derived standardiser and frozen PCA16 projection feed a 40-channel residual network on a 20 × 16 patch grid. The comparison includes nine model configurations and tissue-specific error metrics for meat and fat.
 
 ## Installation and lightweight checks
 
@@ -34,10 +34,20 @@ The last command prints the timing schedule. Actual processing requires the expl
 - `src/models.py`: model definitions, frozen preprocessing, training loss and source-level pixel metrics.
 - `src/labels.py`: class-ID/RGB decoding. IDs 0–9 are foreground, IDs 10–12 are meat/fat/conveyor-belt background, and unknown labels remain ignored. ID0 is foreground.
 - `src/workflow.py`: single-run training, fixed-member evaluation and the preceding three-model timing entry point, retained for compatibility.
-- `src/file_timing.py`: the six-model file-to-mask timing protocol, organised into two three-model blocks.
+- `src/file_timing.py`: the two-triplet file-to-mask timing protocol corresponding to the manuscript's six-model comparison.
 - `configs/file_timing.example.json`: editable path/hash example, without experiment members or fitted values.
 
-See [CHANGELOG.md](CHANGELOG.md) for the version history.
+Version 1.2.1 preserves all source code from v1.2.0 (`commit 4b2439a65f5bee283593e0f53db734cc098c41c6`, which itself preserved pork models/training/evaluation from v1.0.0 and six-model timing from v1.1.0), updates `CITATION.cff` to the final author list, and distributes the machine-readable supplementary data archive (`supplementary_data_v1.2.1.zip`). See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
+## Supplementary data archive (`supplementary_data_v1.2.1.zip`)
+
+`supplementary_data_v1.2.1.zip` (also attached as a release asset on tag `v1.2.1`) archives 89 SHA-256-indexed files plus `FILE_INDEX.csv`:
+
+- Root pork & oat summaries, per-source/per-seed results, complexity tables, and 128-file timing records.
+- `spatial_analysis/`: saved-logit foreground/background transition and meat/fat interface-distance tables, verification JSON and analysis script.
+- `lentil_replication/`: held-out-date Cubert lentil research memberships, configurations, 2080 frame records, 520 group records, DEV checkpoint candidates and count-summarisation script.
+- `overlap_sensitivity/`: coordinate-weighted and overlapping-logit-averaged sensitivity tables, protocol and script.
+- `figure_provenance/`: 184-band class-mean spectra (`fig1_class_mean_spectra.csv`), spectral similarity metrics (`fig1_spectral_similarity.csv`), and Fig. 5 zoomed ROI counts (`fig5_roi_provenance.csv`).
 
 ## Lentil replication and saved-logit spatial analysis
 
@@ -69,7 +79,7 @@ Manifests use `parent`, `image_member`, `label_member` and the relevant `role`. 
 
 The research partitions comprise 7168 FIT patches, 1024 DEV patches and 2048 comparative patches. Parent source denotes the original-image filename prefix; it is not a verified batch or session ID. Overlapping patches can repeat source pixels. The comparison sources had already informed later model hypotheses; four seeds describe training randomness on those fixed members.
 
-This release provides source code and interface examples. Exact recorded-run reproduction additionally requires the selected member lists, sampling plans, frozen preprocessing and checkpoints, which are not distributed in this repository. Supporting numerical tables are part of the manuscript's supplementary files.
+This release provides source code, interface examples and the machine-readable numerical results/manifests archive (`supplementary_data_v1.2.1.zip`). Exact recorded-run reproduction additionally requires the selected raw dataset files, sampling plans, frozen preprocessing and checkpoints, which are not distributed in this repository. Detailed narrative protocols, supplementary tables (`Tables S1–S43`) and supplementary figures (`Figs. S1–S5`) accompany the manuscript as Supporting Information.
 
 ## Training and evaluation
 
@@ -82,7 +92,7 @@ Use a new output directory outside the source checkout and compatible CUDA/BF16 
 
 ## Six-model file-to-mask timing
 
-The timing runner supports two separate three-model execution blocks:
+The manuscript's current timing comprises two separate three-model execution blocks:
 
 - **A:** `PCA16_T_SAME_WIDTH`, `PCA16_DS_RESIDUAL`, `B1_ALL_D1`.
 - **B:** `B0`, `B1`, `T`.
@@ -109,4 +119,4 @@ The older `workflow.py time` entry remains a separate original-three-model devic
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for architectural attribution and dependency licences. Study-authored source remains copyright-retained without an additional software reuse licence. Dataset and dependency terms apply separately.
 
-Use the repository URL and a versioned Git tag or commit to identify the implementation used.
+Use the versioned Git tag and `CITATION.cff` when citing the code. A scholarly archive DOI has not been assigned.
